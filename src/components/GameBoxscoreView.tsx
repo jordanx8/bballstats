@@ -1,4 +1,4 @@
-import React, { useRef, useState } from 'react';
+import React, { useMemo, useRef, useState } from 'react';
 import { Game, PlayerStats, TeamGameData } from '../types';
 import {
   ArrowLeft, ExternalLink, Calendar, MapPin, Users,
@@ -10,10 +10,12 @@ import { paths } from '../services/router';
 import { sourceSiteName } from '../services/sourceSite';
 import { UPDATE_NOTES_WORKFLOW_URL } from '../services/github';
 import { GAME_TYPE_LABELS, periodLabel } from '../services/leagues';
-import { LEAGUE_LABELS, leagueOf } from '../services/leaderboards';
+import { LEAGUE_LABELS, computeSeenTotals, leagueOf, seenKey } from '../services/leaderboards';
 
 interface GameBoxscoreViewProps {
   game: Game;
+  /** Every attended game, for each player's all-time seen count. */
+  games: Game[];
   onBack: () => void;
   onUpdateNotes: (gameId: string, notes: string) => Promise<void>;
   /** True only when the local server is running, so a save actually persists. */
@@ -51,10 +53,12 @@ function teamLeaders(team: TeamGameData, stat: LeaderStat): PlayerStats[] {
 
 export const GameBoxscoreView: React.FC<GameBoxscoreViewProps> = ({
   game,
+  games,
   onBack,
   onUpdateNotes,
   canEditNotes,
 }) => {
+  const seenTotals = useMemo(() => computeSeenTotals(games), [games]);
   const [isEditingNotes, setIsEditingNotes] = useState(false);
   const [notesText, setNotesText] = useState(game.notes || '');
   const [isSavingNotes, setIsSavingNotes] = useState(false);
@@ -372,6 +376,7 @@ export const GameBoxscoreView: React.FC<GameBoxscoreViewProps> = ({
           team={teamView === 'away' ? game.awayTeam : game.homeTeam}
           label={teamView === 'away' ? 'Away Team' : 'Home Team'}
           isWinner={teamView === 'away' ? isAwayWinner : isHomeWinner}
+          seenTotals={seenTotals}
         />
       </div>
     </div>
@@ -424,7 +429,19 @@ const COLUMN_GROUPS: { label: string; span: number }[] = [
   { label: 'Other', span: 3 },
 ];
 
-const TeamBoxscoreTable: React.FC<{ team: TeamGameData; label: string; isWinner: boolean }> = ({ team, label, isWinner }) => {
+const SeenCount: React.FC<{ count?: number }> = ({ count }) =>
+  count ? (
+    <span title="Games you've seen them play" className="font-mono text-xs font-normal text-slate-400 whitespace-nowrap">
+      ({count})
+    </span>
+  ) : null;
+
+const TeamBoxscoreTable: React.FC<{
+  team: TeamGameData;
+  label: string;
+  isWinner: boolean;
+  seenTotals: Map<string, number>;
+}> = ({ team, label, isWinner, seenTotals }) => {
   const starters = team.players.filter(p => p.starter && !p.dnpReason);
   const bench = team.players.filter(p => !p.starter && !p.dnpReason);
   const dnp = team.players.filter(p => p.dnpReason);
@@ -501,12 +518,12 @@ const TeamBoxscoreTable: React.FC<{ team: TeamGameData; label: string; isWinner:
           </thead>
           <tbody>
             <SectionRow label="Starters" colSpan={colCount} />
-            {starters.map((p, idx) => <PlayerRow key={p.name + idx} player={p} />)}
+            {starters.map((p, idx) => <PlayerRow key={p.name + idx} player={p} seen={seenTotals.get(seenKey(p.name))} />)}
 
             {bench.length > 0 && (
               <>
                 <SectionRow label="Bench" colSpan={colCount} />
-                {bench.map((p, idx) => <PlayerRow key={p.name + idx} player={p} />)}
+                {bench.map((p, idx) => <PlayerRow key={p.name + idx} player={p} seen={seenTotals.get(seenKey(p.name))} />)}
               </>
             )}
 
@@ -519,6 +536,7 @@ const TeamBoxscoreTable: React.FC<{ team: TeamGameData; label: string; isWinner:
                       <div className="flex items-center space-x-3">
                         <PlayerAvatar name={p.name} size={32} className="opacity-60" />
                         <span className="font-medium text-slate-300">{p.name}</span>
+                        <SeenCount count={seenTotals.get(seenKey(p.name))} />
                       </div>
                     </td>
                     <td colSpan={colCount - 1} className="py-2.5 px-3 italic text-xs">{p.dnpReason}</td>
@@ -572,7 +590,7 @@ const SectionRow: React.FC<{ label: string; colSpan: number }> = ({ label, colSp
   </tr>
 );
 
-const PlayerRow: React.FC<{ player: PlayerStats }> = ({ player }) => {
+const PlayerRow: React.FC<{ player: PlayerStats; seen?: number }> = ({ player, seen }) => {
   const cell = 'py-3 px-3 text-center font-mono';
   const pm = player.plusMinus;
   return (
@@ -583,6 +601,7 @@ const PlayerRow: React.FC<{ player: PlayerStats }> = ({ player }) => {
           <Link to={paths.player(player.name)} className="font-semibold text-slate-100 hover:text-[#b4bffd] whitespace-nowrap transition-colors">
             {player.name}
           </Link>
+          <SeenCount count={seen} />
         </div>
       </td>
       <td className={`${cell} text-slate-300`}>{player.mp || '–'}</td>

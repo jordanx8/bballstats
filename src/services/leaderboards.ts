@@ -183,6 +183,19 @@ export function computePlayerLeaderboard(games: Game[]): PlayerLeaderboardRow[] 
   }));
 }
 
+/** Key for looking a player up in `computeSeenTotals`. */
+export const seenKey = (name: string) => name.trim().toLowerCase();
+
+/** All-time games seen per player, for any team and league. */
+export function computeSeenTotals(games: Game[]): Map<string, number> {
+  const totals = new Map<string, number>();
+  for (const r of computePlayerLeaderboard(games)) {
+    const key = seenKey(r.playerName);
+    totals.set(key, (totals.get(key) ?? 0) + r.gamesSeen);
+  }
+  return totals;
+}
+
 /* ------------------------------------------------------------------ */
 /* Full team leaderboard                                               */
 /* ------------------------------------------------------------------ */

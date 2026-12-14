@@ -148,7 +148,7 @@ export const TeamDetail: React.FC<{ games: Game[]; teamName: string }> = ({ game
             <thead>
               <tr className="border-b border-[#2a2f42] bg-[#0b0c12]">
                 <th className={`${th} pl-5`}>Player</th>
-                <th className={`${th} text-center`}>GP</th>
+                <th className={`${th} text-center`} title="This team (all teams, if more)">GP</th>
                 <th className={`${th} text-center`}>PPG</th>
                 <th className={`${th} text-center`}>RPG</th>
                 <th className={`${th} text-center`}>APG</th>
@@ -164,7 +164,10 @@ export const TeamDetail: React.FC<{ games: Game[]; teamName: string }> = ({ game
                       <span className="font-semibold text-slate-100 group-hover:text-[#b4bffd]">{p.playerName}</span>
                     </div>
                   </td>
-                  <td className="py-2 px-3 text-center font-mono text-white font-bold">{p.games}</td>
+                  <td className="py-2 px-3 text-center font-mono text-white font-bold whitespace-nowrap">
+                    {p.games}
+                    {p.totalGames > p.games && <span className="ml-1 font-normal text-slate-400">({p.totalGames})</span>}
+                  </td>
                   <td className="py-2 px-3 text-center font-mono text-[#b4bffd]">{(p.pts / p.games).toFixed(1)}</td>
                   <td className="py-2 px-3 text-center font-mono text-slate-200">{(p.trb / p.games).toFixed(1)}</td>
                   <td className="py-2 px-3 text-center font-mono text-slate-200">{(p.ast / p.games).toFixed(1)}</td>

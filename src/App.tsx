@@ -94,6 +94,7 @@ export function App() {
           <GameBoxscoreView
             key={game.id}
             game={game}
+            games={games}
             onBack={() => goBack(paths.games)}
             onUpdateNotes={handleUpdateNotes}
             canEditNotes={isServerAvailable()}

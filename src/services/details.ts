@@ -1,6 +1,6 @@
 import { Game, PlayerStats } from '../types';
 import { getGameSeason, parseMinutes } from './statsCalculator';
-import { LeagueKey, leagueOf } from './leaderboards';
+import { LeagueKey, computeSeenTotals, leagueOf, seenKey } from './leaderboards';
 
 /* ------------------------------------------------------------------ */
 /* Shared                                                              */
@@ -164,6 +164,8 @@ export interface TeamGameEntry {
 export interface TeamPlayerRow {
   playerName: string;
   games: number;
+  /** All-time games seen, for any team. */
+  totalGames: number;
   pts: number;
   trb: number;
   ast: number;
@@ -239,7 +241,7 @@ export function computeTeamDetail(games: Game[], teamName: string): TeamDetailDa
         const name = p.name.trim();
         if (seen.has(name.toLowerCase())) continue;
         seen.add(name.toLowerCase());
-        const row = playerMap.get(name) ?? { playerName: name, games: 0, pts: 0, trb: 0, ast: 0, highPts: 0 };
+        const row = playerMap.get(name) ?? { playerName: name, games: 0, totalGames: 0, pts: 0, trb: 0, ast: 0, highPts: 0 };
         row.games += 1; row.pts += p.pts; row.trb += p.trb; row.ast += p.ast;
         row.highPts = Math.max(row.highPts, p.pts);
         playerMap.set(name, row);
@@ -249,6 +251,9 @@ export function computeTeamDetail(games: Game[], teamName: string): TeamDetailDa
 
   if (log.length === 0) return null;
   log.sort(byDateDesc);
+
+  const seenTotals = computeSeenTotals(games);
+  for (const row of playerMap.values()) row.totalGames = seenTotals.get(seenKey(row.playerName)) ?? row.games;
 
   const wins = log.filter(e => e.won).length;
   const n = log.length;
