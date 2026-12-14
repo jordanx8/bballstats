@@ -5,6 +5,7 @@ import { LEAGUE_LABELS } from '../services/leaderboards';
 import { computeSeasonSummaries } from '../services/details';
 import { paths, navigate, goBack } from '../services/router';
 import { PlayerAvatar, TeamLogo } from './Media';
+import { TopPerformances } from './TopPerformances';
 import { BackButton, Link, Section, StatCard, th } from './ui';
 
 /* ------------------------------------------------------------------ */
@@ -232,6 +233,12 @@ export const SeasonDetail: React.FC<{ games: Game[]; season: string }> = ({ game
           </Link>
         )}
       </div>
+
+      <TopPerformances
+        key={season}
+        games={summary.games}
+        onSelectGame={game => navigate(paths.game(game.id))}
+      />
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         <Section title="Teams Seen" flush>
