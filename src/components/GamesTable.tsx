@@ -1,6 +1,6 @@
 import React, { useState, useMemo } from 'react';
 import { Game } from '../types';
-import { Search, Calendar, MapPin, Award, StickyNote, Trophy } from 'lucide-react';
+import { Search, Calendar, MapPin, Award, StickyNote, Trophy, Plus } from 'lucide-react';
 import { getGameSeason } from '../services/statsCalculator';
 import { LEAGUE_LABELS, leagueOf } from '../services/leaderboards';
 import { GAME_TYPE_LABELS } from '../services/leagues';
@@ -113,6 +113,16 @@ export const GamesTable: React.FC<GamesTableProps> = ({
             Chronological log of {games.length} game{games.length === 1 ? '' : 's'} you have attended
           </p>
         </div>
+        <a
+          href="https://github.com/jordanx8/bballstats/actions/workflows/scrape-and-deploy.yml"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Add a game"
+          title="Add a game (opens GitHub Actions)"
+          className="self-start sm:self-auto flex items-center justify-center w-9 h-9 rounded-xl bg-[#0b0c12] hover:bg-[#8b9bf5] text-slate-200 hover:text-[#14161f] border border-[#2a2f42] hover:border-[#6f7bdc] transition-all shadow-sm"
+        >
+          <Plus className="w-4 h-4" />
+        </a>
       </div>
 
       {/* Filter and Search Bar (Night Mode) */}
@@ -234,13 +244,13 @@ export const GamesTable: React.FC<GamesTableProps> = ({
                     <table className="w-full text-left border-collapse">
                       <thead>
                         <tr className="border-b border-[#2a2f42] bg-[#0b0c12] text-[11px] uppercase tracking-wider text-[#6f7bdc] font-bold">
-                          <th className="py-4 px-5">Date &amp; League</th>
-                          <th className="py-4 px-5">Matchup</th>
-                          <th className="py-4 px-5 text-center">Score</th>
-                          <th className="py-4 px-5">Top Scorer</th>
-                          <th className="py-4 px-5">Venue</th>
-                          <th className="py-4 px-5">Notes / Memories</th>
-                          <th className="py-4 px-5 text-right">View</th>
+                          <th className="py-4 px-3">Date &amp; League</th>
+                          <th className="py-4 px-3">Matchup</th>
+                          <th className="py-4 px-3 text-center">Score</th>
+                          <th className="py-4 px-3 hidden md:table-cell">Top Scorer</th>
+                          <th className="py-4 px-3 hidden xl:table-cell">Venue</th>
+                          <th className="py-4 px-3 hidden xl:table-cell">Notes / Memories</th>
+                          <th className="py-4 px-3 text-right">View</th>
                         </tr>
                       </thead>
                       <tbody className="divide-y divide-[#2a2f42]/60 text-sm">
@@ -256,7 +266,7 @@ export const GamesTable: React.FC<GamesTableProps> = ({
                               className="group hover:bg-[#1e2230]/80 cursor-pointer transition-colors"
                             >
                               {/* Date & League */}
-                              <td className="py-4 px-5 whitespace-nowrap">
+                              <td className="py-4 px-3 whitespace-nowrap">
                                 <div className="font-bold text-white group-hover:text-[#6f7bdc] transition-colors">
                                   {game.formattedDate || game.date}
                                 </div>
@@ -290,7 +300,7 @@ export const GamesTable: React.FC<GamesTableProps> = ({
                               </td>
 
                               {/* Matchup */}
-                              <td className="py-4 px-5">
+                              <td className="py-4 px-3">
                                 <div className="space-y-1">
                                   {/* Away */}
                                   <div className={`flex items-center space-x-2 ${isAwayWinner ? 'font-bold text-white' : 'text-slate-300'}`}>
@@ -324,7 +334,7 @@ export const GamesTable: React.FC<GamesTableProps> = ({
                               </td>
 
                               {/* Score */}
-                              <td className="py-4 px-5 text-center whitespace-nowrap">
+                              <td className="py-4 px-3 text-center whitespace-nowrap">
                                 <div className="inline-flex items-center space-x-2 px-3 py-1 bg-[#0b0c12] rounded-xl border border-[#2a2f42] font-mono">
                                   <span className={isAwayWinner ? 'font-black text-white' : 'text-slate-400'}>
                                     {game.awayTeam.score}
@@ -337,7 +347,7 @@ export const GamesTable: React.FC<GamesTableProps> = ({
                               </td>
 
                               {/* Top Scorer */}
-                              <td className="py-4 px-5 whitespace-nowrap">
+                              <td className="py-4 px-3 whitespace-nowrap hidden md:table-cell">
                                 {topScorer ? (
                                   <div>
                                     <div className="font-semibold text-slate-100 text-xs flex items-center space-x-1">
@@ -354,7 +364,7 @@ export const GamesTable: React.FC<GamesTableProps> = ({
                               </td>
 
                               {/* Venue */}
-                              <td className="py-4 px-5 max-w-[180px] truncate">
+                              <td className="py-4 px-3 max-w-[160px] truncate hidden xl:table-cell">
                                 {game.arena ? (
                                   <div className="flex items-center space-x-1.5 text-xs text-slate-300 truncate">
                                     <MapPin className="w-3.5 h-3.5 text-[#6f7bdc] shrink-0" />
@@ -366,7 +376,7 @@ export const GamesTable: React.FC<GamesTableProps> = ({
                               </td>
 
                               {/* Personal Notes */}
-                              <td className="py-4 px-5 max-w-[200px]">
+                              <td className="py-4 px-3 max-w-[160px] hidden xl:table-cell">
                                 {game.notes ? (
                                   <div className="flex items-center space-x-1.5 text-xs text-[#6f7bdc] truncate bg-[#0b0c12] px-2.5 py-1 rounded-lg border border-[#6f7bdc]/40">
                                     <StickyNote className="w-3 h-3 text-[#6f7bdc] shrink-0" />
@@ -378,7 +388,7 @@ export const GamesTable: React.FC<GamesTableProps> = ({
                               </td>
 
                               {/* Action */}
-                              <td className="py-4 px-5 text-right whitespace-nowrap" onClick={(e) => e.stopPropagation()}>
+                              <td className="py-4 px-3 text-right whitespace-nowrap" onClick={(e) => e.stopPropagation()}>
                                 <button
                                   onClick={() => onSelectGame(game)}
                                   className="px-3 py-1.5 bg-[#0b0c12] hover:bg-[#8b9bf5] text-slate-200 hover:text-[#14161f] border border-[#2a2f42] hover:border-[#6f7bdc] rounded-xl text-xs font-bold transition-all shadow-sm"
