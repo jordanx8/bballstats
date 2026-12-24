@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-23T12:53:29.726Z",
+  "generatedAt": "2026-12-24T13:51:49.847Z",
   "processedGames": [
     "cbb-2018-02-17-14-louisiana-state",
     "cbb-2018-11-06-20-louisiana-state",
@@ -110,7 +110,8 @@
     "nba-20261016WASNOP",
     "nba-202610210NOP",
     "nba-202611040NOP",
-    "nba-202611230NOP"
+    "nba-202611230NOP",
+    "nba-202612230NOP"
   ],
   "teams": {
     "Alabama": "https://a.espncdn.com/i/teamlogos/ncaa/500/333.png",
@@ -217,6 +218,7 @@
     "adam miller": "https://a.espncdn.com/i/headshots/mens-college-basketball/players/full/4432175.png",
     "adam silas": "https://a.espncdn.com/i/headshots/mens-college-basketball/players/full/5107322.png",
     "adam wolf": "https://a.espncdn.com/i/headshots/mens-college-basketball/players/full/3917387.png",
+    "aday mara": "https://a.espncdn.com/i/headshots/nba/players/full/5174983.png",
     "addarin scott": "https://a.espncdn.com/i/headshots/mens-college-basketball/players/full/5174654.png",
     "aden holloway": "https://a.espncdn.com/i/headshots/mens-college-basketball/players/full/4684276.png",
     "admiral schofield": "https://a.espncdn.com/i/headshots/nba/players/full/3918423.png",
@@ -336,7 +338,7 @@
     "benjamin bosmans verdonk": "https://a.espncdn.com/i/headshots/mens-college-basketball/players/full/4592607.png",
     "benjamin onwughai": "https://a.espncdn.com/i/headshots/mens-college-basketball/players/full/5458781.png",
     "bennedict mathurin": "https://a.espncdn.com/i/headshots/nba/players/full/4683634.png",
-    "bennett stirtz": "https://a.espncdn.com/i/headshots/mens-college-basketball/players/full/5241364.png",
+    "bennett stirtz": "https://a.espncdn.com/i/headshots/nba/players/full/5241364.png",
     "bilal coulibaly": "https://a.espncdn.com/i/headshots/nba/players/full/5104155.png",
     "billy richmond": "https://a.espncdn.com/i/headshots/mens-college-basketball/players/full/5060732.png",
     "billy white": "https://a.espncdn.com/i/headshots/mens-college-basketball/players/full/5280896.png",
@@ -389,6 +391,7 @@
     "brit harris": "https://a.espncdn.com/i/headshots/mens-college-basketball/players/full/5241745.png",
     "brock jancek": "https://a.espncdn.com/i/headshots/mens-college-basketball/players/full/4396934.png",
     "brody rowbury": "https://a.espncdn.com/i/headshots/mens-college-basketball/players/full/5108917.png",
+    "brooks barnhizer": "https://a.espncdn.com/i/headshots/nba/players/full/4684208.png",
     "bruce brown": "https://a.espncdn.com/i/headshots/nba/players/full/4065670.png",
     "bryce dixon": "https://a.espncdn.com/i/headshots/mens-college-basketball/players/full/5461586.png",
     "bryce jackson": "https://a.espncdn.com/i/headshots/mens-college-basketball/players/full/5144098.png",
@@ -907,6 +910,7 @@
     "jarace walker": "https://a.espncdn.com/i/headshots/nba/players/full/5106060.png",
     "jared frey": "https://a.espncdn.com/i/headshots/mens-college-basketball/players/full/5106722.png",
     "jared harper": "https://a.espncdn.com/i/headshots/nba/players/full/4066248.png",
+    "jared mccain": "https://a.espncdn.com/i/headshots/nba/players/full/4683778.png",
     "jaren jackson": "https://a.espncdn.com/i/headshots/nba/players/full/4277961.png",
     "jarin stevenson": "https://a.espncdn.com/i/headshots/mens-college-basketball/players/full/4873181.png",
     "jaron pierre": "https://a.espncdn.com/i/headshots/nba/players/full/4703115.png",
@@ -1041,6 +1045,7 @@
     "joseph tugler": "https://a.espncdn.com/i/headshots/mens-college-basketball/players/full/5060700.png",
     "josh akpovwa": "https://a.espncdn.com/i/headshots/mens-college-basketball/players/full/5176581.png",
     "josh christopher": "https://a.espncdn.com/i/headshots/nba/players/full/4432168.png",
+    "josh dix": "https://a.espncdn.com/i/headshots/nba/players/full/5105800.png",
     "josh farmer": "https://a.espncdn.com/i/headshots/mens-college-basketball/players/full/4897689.png",
     "josh giddey": "https://a.espncdn.com/i/headshots/nba/players/full/4871145.png",
     "josh gray": "https://a.espncdn.com/i/headshots/mens-college-basketball/players/full/4706679.png",
@@ -1382,8 +1387,10 @@
     "nigel walls": "https://a.espncdn.com/i/headshots/mens-college-basketball/players/full/5101828.png",
     "nikola jokic": "https://a.espncdn.com/i/headshots/nba/players/full/3112335.png",
     "nikola mirotic": "https://a.espncdn.com/i/headshots/nba/players/full/6459.png",
+    "nikola topic": "https://a.espncdn.com/i/headshots/nba/players/full/5159925.png",
     "nikola vucevic": "https://a.espncdn.com/i/headshots/nba/players/full/6478.png",
     "nimari burnett": "https://a.espncdn.com/i/headshots/mens-college-basketball/players/full/4433138.png",
+    "nique clifford": "https://a.espncdn.com/i/headshots/nba/players/full/4702384.png",
     "noa essengue": "https://a.espncdn.com/i/headshots/nba/players/full/5242496.png",
     "noa morro": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5455246.png",
     "noah boyde": "https://a.espncdn.com/i/headshots/mens-college-basketball/players/full/5238209.png",
