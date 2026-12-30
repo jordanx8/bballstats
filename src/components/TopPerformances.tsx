@@ -53,7 +53,7 @@ export const TopPerformances: React.FC<{
           >
             <div className="flex items-center space-x-3 min-w-0">
               <div className="relative shrink-0">
-                <PlayerAvatar name={perf.playerName} size={48} />
+                <PlayerAvatar name={perf.playerName} size={60} />
                 <span className="absolute -top-1 -left-1 w-5 h-5 rounded-full bg-[#14161f] border border-[#6f7bdc] text-[10px] font-black text-[#b4bffd] flex items-center justify-center">
                   {index + 1}
                 </span>

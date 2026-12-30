@@ -55,19 +55,22 @@ export const PlayerAvatar: React.FC<PlayerAvatarProps> = ({ name, size = 36, cla
   const src = getPlayerHeadshot(name);
   const [failed, setFailed] = useState(false);
   const style = { width: size, height: size };
+  const showImage = src && !failed;
 
   return (
     <div
       style={style}
-      className={`shrink-0 rounded-full bg-[#1e2230] border border-[#2a2f42] overflow-hidden flex items-center justify-center ${className}`}
+      className={`shrink-0 rounded-full border border-[#2a2f42] overflow-hidden flex items-center justify-center ${
+        showImage ? 'bg-[#aab2d5]' : 'bg-[#1e2230]'
+      } ${className}`}
     >
-      {src && !failed ? (
+      {showImage ? (
         <img
           src={src}
           alt={name}
           loading="lazy"
           onError={() => setFailed(true)}
-          className="w-full h-full object-cover object-top"
+          className="w-full h-full object-cover object-top scale-[1.3] origin-[50%_5%]"
         />
       ) : (
         <span className="font-black text-[#b4bffd]" style={{ fontSize: Math.max(9, size * 0.34) }}>
