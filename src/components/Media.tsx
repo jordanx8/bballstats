@@ -52,7 +52,8 @@ interface PlayerAvatarProps {
 }
 
 export const PlayerAvatar: React.FC<PlayerAvatarProps> = ({ name, size = 36, className = '' }) => {
-  const src = getPlayerHeadshot(name);
+  // Twice the zoomed display height, so it stays sharp on high-density screens.
+  const src = getPlayerHeadshot(name, Math.round(size * 1.3 * 2));
   const [failed, setFailed] = useState(false);
   const style = { width: size, height: size };
   const showImage = src && !failed;
@@ -60,8 +61,8 @@ export const PlayerAvatar: React.FC<PlayerAvatarProps> = ({ name, size = 36, cla
   return (
     <div
       style={style}
-      className={`shrink-0 rounded-full border border-[#2a2f42] overflow-hidden flex items-center justify-center ${
-        showImage ? 'bg-[#aab2d5]' : 'bg-[#1e2230]'
+      className={`shrink-0 relative rounded-full border border-[#2a2f42] overflow-hidden flex items-center justify-center ${
+        showImage ? 'bg-[#4a5170]' : 'bg-[#1e2230]'
       } ${className}`}
     >
       {showImage ? (
@@ -70,7 +71,7 @@ export const PlayerAvatar: React.FC<PlayerAvatarProps> = ({ name, size = 36, cla
           alt={name}
           loading="lazy"
           onError={() => setFailed(true)}
-          className="w-full h-full object-cover object-top scale-[1.3] origin-[50%_5%]"
+          className="absolute max-w-none h-[130%] w-[179%] left-[-39.5%] top-[-1.5%]"
         />
       ) : (
         <span className="font-black text-[#b4bffd]" style={{ fontSize: Math.max(9, size * 0.34) }}>
